@@ -6,11 +6,11 @@
         background: rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.22);
         border-radius: 25px;
         padding: 50px 40px;
         width: 100%;
-        max-width: 550px; /* Diperlebar sedikit */
+        max-width: 550px;
         margin: 40px auto;
         text-align: center;
         box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
@@ -19,13 +19,13 @@
         position: relative;
     }
 
-    /* --- IMAGE ICON (DIPERBESAR) --- */
+    /* --- IMAGE ICON --- */
     .img-icon {
-        width: 250px; /* SEBELUMNYA 150px -> JADI 250px */
+        width: 250px;
         height: 250px;
         object-fit: contain;
         margin-bottom: 25px;
-        filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+        filter: drop-shadow(0 15px 25px rgba(255,255,255,0.22));
         animation: floatIcon 3s ease-in-out infinite;
     }
 
@@ -33,9 +33,9 @@
     h2.title-msg {
         font-family: 'Poppins', sans-serif;
         font-weight: 700;
-        font-size: 36px; /* Font Judul diperbesar */
+        font-size: 36px;
         margin-bottom: 15px;
-        color: #4cd137;
+        color: #ffffff;
         text-transform: uppercase;
         letter-spacing: 1px;
         line-height: 1.2;
@@ -45,7 +45,7 @@
         font-family: 'Poppins', sans-serif;
         font-weight: 300;
         font-size: 16px;
-        color: #e0e0e0;
+        color: #e2e8f0;
         line-height: 1.6;
         margin-bottom: 40px;
     }
@@ -54,23 +54,24 @@
     .btn-back {
         display: inline-block;
         padding: 15px 40px;
-        background: linear-gradient(90deg, #11998e, #38ef7d);
-        border: none;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.42);
         border-radius: 50px;
-        color: white;
+        color: #ffffff;
         font-weight: 600;
         font-size: 16px;
         text-transform: uppercase;
         letter-spacing: 2px;
         text-decoration: none;
-        transition: transform 0.2s, box-shadow 0.2s;
-        box-shadow: 0 8px 20px rgba(56, 239, 125, 0.3);
+        transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
     .btn-back:hover {
         transform: translateY(-3px);
-        box-shadow: 0 15px 30px rgba(56, 239, 125, 0.5);
-        color: #fff;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        background: rgba(255, 255, 255, 0.26);
+        color: #ffffff;
         text-decoration: none;
     }
 

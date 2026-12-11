@@ -2,5 +2,5 @@
 
 Aplikasi E-voting berbasis web
 
-username : admin
+username : Parjak.
 password : admin

@@ -26,7 +26,7 @@
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 25px;
             padding: 40px;
             margin-top: 30px;
@@ -42,7 +42,7 @@
              text-align: center;
              margin-bottom: 30px;
              text-shadow: 0 4px 10px rgba(0,0,0,0.5);
-             color: #fff;
+             color: #ffffff;
          }
 
          /* FOTO */
@@ -51,7 +51,7 @@
             max-width: 300px;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 2px solid rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.28);
             transition: transform 0.3s;
          }
          .img-detail:hover {
@@ -61,16 +61,16 @@
          /* TABLE */
          .table-transparent {
              background: transparent !important;
-             color: #ddd;
+             color: #f1f5f9;
              font-size: 16px;
          }
          .table-transparent td {
-             border-top: 1px solid rgba(255,255,255,0.1) !important;
+             border-top: 1px solid rgba(255,255,255,0.14) !important;
              padding: 15px 5px !important;
          }
          .label-detail {
              font-weight: 600;
-             color: #81ecec; /* Cyan Cerah */
+             color: #ffffff;
              width: 150px;
          }
 
@@ -81,28 +81,29 @@
              font-weight: 600;
              text-transform: uppercase;
              letter-spacing: 1px;
-             border: none;
              transition: 0.3s;
              margin-right: 10px;
          }
          .btn-back {
              background: rgba(255,255,255,0.1);
-             color: #fff;
-             border: 1px solid rgba(255,255,255,0.2);
+             color: #ffffff;
+             border: 1px solid rgba(255,255,255,0.28);
          }
          .btn-back:hover {
-             background: rgba(255,255,255,0.2);
-             color: #fff;
+             background: rgba(255,255,255,0.22);
+             color: #ffffff;
          }
          .btn-vote {
-             background: linear-gradient(90deg, #11998e, #38ef7d);
-             color: #fff;
-             box-shadow: 0 5px 15px rgba(56, 239, 125, 0.3);
+             background: rgba(255,255,255,0.18);
+             border: 1px solid rgba(255,255,255,0.42);
+             color: #ffffff;
+             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
          }
          .btn-vote:hover {
              transform: translateY(-3px);
-             box-shadow: 0 10px 20px rgba(56, 239, 125, 0.5);
-             color: #fff;
+             background: rgba(255,255,255,0.26);
+             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+             color: #ffffff;
          }
       </style>
    </head>
@@ -134,35 +135,35 @@
                 
                 <div class="row">
                    <div class="col-md-4 text-center">
-                       <img src="./assets/img/kandidat/<?php echo $foto; ?>" class="img-detail">
+                       <img src="./assets/img/kandidat/<?php echo htmlspecialchars((string) $foto, ENT_QUOTES); ?>" class="img-detail" alt="<?php echo htmlspecialchars((string) $nama, ENT_QUOTES); ?>">
                    </div>
 
                    <div class="col-md-8">
-                      <h3 style="color:#FFFF00; font-weight:700; text-transform:uppercase; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); margin-top:0;">
-                          <?php echo $nama; ?>
+                      <h3 style="color:#ffffff; font-weight:700; text-transform:uppercase; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); margin-top:0;">
+                          <?php echo htmlspecialchars((string) $nama, ENT_QUOTES); ?>
                       </h3>
                       
                       <table class="table table-transparent">
                          <tr>
                             <td class="label-detail">Visi</td>
-                            <td>: <?php echo nl2br($visi); ?></td>
+                            <td>: <?php echo nl2br(htmlspecialchars((string) $visi, ENT_QUOTES)); ?></td>
                          </tr>
                          <tr>
                             <td class="label-detail">Misi</td>
-                            <td>: <?php echo nl2br($misi); ?></td>
+                            <td>: <?php echo nl2br(htmlspecialchars((string) $misi, ENT_QUOTES)); ?></td>
                          </tr>
                          <tr>
                             <td class="label-detail">Periode</td>
-                            <td>: <span style="color:#ffd700; font-weight:bold;"><?php echo $periode; ?></span></td>
+                            <td>: <span style="color:#ffffff; font-weight:bold;"><?php echo htmlspecialchars((string) $periode, ENT_QUOTES); ?></span></td>
                          </tr>
                       </table>
                       
                       <div style="margin-top:20px;">
-                         <button onclick="window.history.go(-1)" class="btn btn-action btn-back">
-                             <i class="fa fa-arrow-left"></i> Kembali
+                         <button type="button" onclick="window.history.go(-1)" class="btn btn-action btn-back">
+                             <i class="fa fa-arrow-left" style="color:#ffffff;"></i> Kembali
                          </button>
-                         <a href="./submit.php?id=<?php echo $id; ?>" class="btn btn-action btn-vote">
-                             <i class="fa fa-check-circle"></i> Beri Suara
+                         <a href="./submit.php?id=<?php echo (int) $id; ?>" class="btn btn-action btn-vote">
+                             <i class="fa fa-check-circle" style="color:#ffffff;"></i> Beri Suara
                          </a>
                       </div>
                    </div>

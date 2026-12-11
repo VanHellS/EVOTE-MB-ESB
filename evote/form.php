@@ -45,15 +45,16 @@
         letter-spacing: 2px; 
         text-transform: uppercase;
         text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        color: #ffffff;
     }
     
     .page-header h3 {
         font-weight: 300; 
         font-size: 16px; 
         margin-top: 8px; 
-        color: #b0c4de; 
+        color: #e2e8f0; 
         letter-spacing: 1px;
-        opacity: 0.9;
+        opacity: 0.92;
     }
 
     /* --- 4. KARTU LOGIN --- */
@@ -61,7 +62,7 @@
         background: rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.22);
         border-radius: 25px;
         padding: 40px;
         width: 100%;
@@ -89,7 +90,7 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+        filter: drop-shadow(0 10px 15px rgba(255,255,255,0.22));
         opacity: 0; 
         animation: slideLogo 9s infinite;
     }
@@ -110,33 +111,32 @@
 
     /* --- 6. INPUT & TYPOGRAPHY --- */
     h2 { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 8px; color: #fff; letter-spacing: 1px; }
-    p.subtitle { font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 13px; color: #ccc; margin-bottom: 30px; line-height: 1.5; }
+    p.subtitle { font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 13px; color: #e2e8f0; margin-bottom: 30px; line-height: 1.5; }
     
     .custom-input {
-        width: 100%; padding: 16px 25px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%; padding: 16px 25px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.28);
         border-radius: 50px; color: #fff; font-size: 15px; margin-bottom: 25px; outline: none; transition: 0.3s; text-align: center; letter-spacing: 1px;
     }
-    .custom-input:focus { background: rgba(0, 0, 0, 0.4); border-color: #4faaff; box-shadow: 0 0 20px rgba(79, 170, 255, 0.3); }
-    .custom-input::placeholder { color: #aaa; }
+    .custom-input:focus { background: rgba(255, 255, 255, 0.14); border-color: #ffffff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.25); }
+    .custom-input::placeholder { color: rgba(255, 255, 255, 0.65); }
 
     /* --- 7. TOMBOL --- */
     .btn-custom {
-        width: 100%; padding: 16px; background: linear-gradient(135deg, #d31027 0%, #ea384d 100%);
-        border: none; border-radius: 50px; color: white; font-weight: 600; font-size: 15px;
+        width: 100%; padding: 16px; background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.42); border-radius: 50px; color: #ffffff; font-weight: 600; font-size: 15px;
         text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s ease;
-        box-shadow: 0 8px 20px rgba(211, 16, 39, 0.3);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
-    .btn-custom:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(211, 16, 39, 0.5); background: linear-gradient(135deg, #ea384d 0%, #d31027 100%); }
+    .btn-custom:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); background: rgba(255, 255, 255, 0.26); color: #ffffff; }
 
-    /* --- 8. FIX ALERT BACKGROUND (YANG DIUBAH) --- */
+    /* --- 8. FIX ALERT BACKGROUND --- */
     .swal2-container { 
         z-index: 99999 !important; 
     }
     
-    /* Memaksa background overlay menjadi PUTIH TRANSPARAN */
     .swal2-backdrop-show {
-        background: rgba(255, 255, 255, 0.2) !important; /* Putih 20% */
-        backdrop-filter: blur(5px) !important; /* Efek blur estetik */
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(5px) !important;
     }
 
     @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }

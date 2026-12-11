@@ -1,54 +1,101 @@
 <?php
-if (!isset($_SESSION['id_admin'])) { header('location:./'); }
-
-if (isset($_POST['update_profil'])) {
-   $nama = $_POST['username'];
-   $fullname = $_POST['fullname'];
-   $pass = $_POST['pass'];
-   
-   $sql = $con->query("SELECT * FROM t_admin WHERE id_admin = '".$_SESSION['id_admin']."'")->fetch_assoc();
-   
-   if(password_verify($pass, $sql['password'])){
-       $con->query("UPDATE t_admin SET username='$nama', fullname='$fullname' WHERE id_admin='".$_SESSION['id_admin']."'");
-       $_SESSION['user'] = $fullname;
-       echo "<script>alert('Profil Berhasil Diupdate!'); window.location.href='./';</script>";
-   } else {
-       echo "<script>alert('Password Salah!'); window.history.back();</script>";
-   }
+if (!isset($_SESSION['id_admin'])) {
+   header('location: ./');
+   exit;
 }
 
-$sql = $con->query("SELECT * FROM t_admin WHERE id_admin = '".$_SESSION['id_admin']."'")->fetch_assoc();
-?>
-<h3><i class="fa fa-user"></i> Edit Profil</h3>
-<hr style="border-color: rgba(255,255,255,0.2);" />
+$id_admin = (int) $_SESSION['id_admin'];
 
-<div class="row">
-   <div class="col-md-8">
-        <form action="" method="post" class="form-horizontal">
+$stmt = $con->prepare("SELECT username, password FROM t_admin WHERE id_admin = ? LIMIT 1") or die($con->error);
+$stmt->bind_param('i', $id_admin);
+$stmt->execute();
+$stmt->bind_result($username_db, $password_db);
+$stmt->fetch();
+$stmt->close();
+
+$username_tampil = !empty($username_db) ? $username_db : ($_SESSION['user'] ?? 'admin');
+
+if (isset($_POST['simpan_profil'])) {
+   $username_baru = trim($_POST['username'] ?? '');
+   $pass_konfirm  = $_POST['password_konfirmasi'] ?? '';
+
+   if ($username_baru === '') {
+      echo '<script>alert("Username tidak boleh kosong!"); window.history.back();</script>';
+      exit;
+   }
+
+   if ($pass_konfirm === '' || !password_verify($pass_konfirm, (string) $password_db)) {
+      echo '<script>alert("Konfirmasi password saat ini salah!"); window.history.back();</script>';
+      exit;
+   }
+
+   $cek = $con->prepare("SELECT id_admin FROM t_admin WHERE username = ? AND id_admin <> ? LIMIT 1");
+   $cek->bind_param('si', $username_baru, $id_admin);
+   $cek->execute();
+   $cek->store_result();
+   if ($cek->num_rows > 0) {
+      $cek->close();
+      echo '<script>alert("Username sudah digunakan!"); window.history.back();</script>';
+      exit;
+   }
+   $cek->close();
+
+   $upd = $con->prepare("UPDATE t_admin SET username = ? WHERE id_admin = ?") or die($con->error);
+   $upd->bind_param('si', $username_baru, $id_admin);
+   if ($upd->execute()) {
+      $_SESSION['user'] = $username_baru;
+      $upd->close();
+      echo '<script>alert("Profil berhasil diperbarui!"); window.location.replace("?page=edit_profil");</script>';
+      exit;
+   }
+   $upd->close();
+   echo '<script>alert("Gagal memperbarui profil!"); window.history.back();</script>';
+   exit;
+}
+?>
+
+<style>
+   .profil-glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 25px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      margin-top: 10px;
+   }
+</style>
+
+<div class="profil-glass-panel">
+   <h3 style="margin-top: 0; font-weight: 700;"><i class="fa fa-user" style="color: #ffffff;"></i> Edit Profil</h3>
+   <hr style="border-color: rgba(255, 255, 255, 0.14);" />
+
+   <div class="row">
+      <div class="col-md-8">
+         <form action="" method="post" class="form-horizontal">
             <div class="form-group">
-                <label class="col-sm-3 control-label">Username</label>
-                <div class="col-md-6">
-                    <input type="text" name="username" value="<?php echo $sql['username']; ?>" required class="form-control">
-                </div>
+               <label class="col-sm-4 control-label">Username</label>
+               <div class="col-md-8">
+                  <input type="text" name="username" class="form-control" value="<?php echo htmlspecialchars($username_tampil, ENT_QUOTES); ?>" required autocomplete="off" />
+               </div>
             </div>
+
             <div class="form-group">
-                <label class="col-sm-3 control-label">Nama Lengkap</label>
-                <div class="col-md-6">
-                  <input type="text" name="fullname" value="<?php echo $sql['fullname']; ?>" required class="form-control">
-                </div>
+               <label class="col-sm-4 control-label">Konfirmasi Password</label>
+               <div class="col-md-8">
+                  <input type="password" name="password_konfirmasi" class="form-control" placeholder="Masukkan password saat ini" required />
+               </div>
             </div>
-            <div class="form-group">
-                <label class="col-sm-3 control-label">Konfirmasi Password</label>
-                <div class="col-md-6">
-                  <input type="password" class="form-control" name="pass" required placeholder="Masukkan password saat ini">
-                </div>
-            </div>
-            <div class="form-group">
-                <div class="col-md-8 col-md-offset-3">
-                    <button type="submit" name="update_profil" class="btn btn-primary">Simpan Perubahan</button>
-                    <button type="button" onclick="window.history.go(-1)" class="btn btn-danger">Kembali</button>
-                </div>
+
+            <div class="form-group" style="padding-top: 10px; margin-bottom: 0;">
+               <div class="col-md-8 col-md-offset-4">
+                  <button type="submit" name="simpan_profil" class="btn btn-primary"><i class="fa fa-save"></i> Simpan Perubahan</button>
+                  <a href="./" class="btn btn-danger"><i class="fa fa-arrow-left"></i> Kembali</a>
+               </div>
             </div>
          </form>
+      </div>
    </div>
 </div>
